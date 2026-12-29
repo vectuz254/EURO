@@ -28,6 +28,7 @@
         <li><a href="#global">Global Reach</a></li>
         <li><a href="#meters">Our Impact</a></li>
         <li><a href="login.html">Members Login</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#verify">Verify</a></li>
         <li><a href="#donate" class="nav-cta">Donate Now</a></li>
       </ul>
@@ -61,7 +62,7 @@
  
   <section class="notice" role="note">
     <h3>⚠️ Protect yourself from fraud</h3>
-    <p><strong>Pay only through our official business number shown on this site. We never ask for payment to a personal phone number.</strong></p>
+    <p><strong>There is no payment for membership. Donations are made only to our company Paybill 329329, account 0100423503300, never to personal numbers.</strong></p>
     <p>All inquiries, applications and other communication go through <a href="mailto:jointhandscharitty@gmail.com"><u>jointhandscharitty@gmail.com</u></a>.</p>
     <p><a href="#verify"><u>Verify a staff member or a payment</u></a></p>
   </section>
@@ -270,6 +271,15 @@
   <dialog id="staffBox"><form id="staffForm"><h3>Verify staff</h3><label>Full name<input name="name" type="text" required></label><label>Phone number<input name="phone" type="tel" required></label><label>Staff ID<input name="staffId" type="text" required></label><label>Department<input name="dept" type="text" required></label><button class="btn-primary full-width">Verify staff</button><output aria-live="polite"></output></form><form method="dialog"><button class="close">Close</button></form></dialog>
   <dialog id="payBox"><form id="payForm"><h3>Verify payment</h3><label>Payment ID (e.g. M-Pesa code)<input name="pid" type="text" required></label><button class="btn-primary full-width">Verify payment</button><output aria-live="polite"></output></form><form method="dialog"><button class="close">Close</button></form></dialog>
 
+  <section id="faq" class="faq section-pad">
+    <h2 class="center">Frequently asked questions</h2>
+    <details><summary>How do I donate?</summary><p>Use M-Pesa Paybill 329329, account number 0100423503300. This is our only payment channel.</p></details>
+    <details><summary>Do I pay for membership?</summary><p>No. Membership is free.</p></details>
+    <details><summary>Can I send money to a staff member?</summary><p>No. Never send money to a personal number.</p></details>
+    <details><summary>How do I confirm a staff member or payment?</summary><p>Use the <a href="#verify"><u>Verify section</u></a>.</p></details>
+    <details><summary>How do I apply or ask a question?</summary><p>Email jointhandscharitty@gmail.com.</p></details>
+  </section>
+
   <!-- ── DONATE ── -->
   <section id="donate" class="donate section-pad">
     <div class="container">
@@ -291,30 +301,11 @@
           <div class="donate-method">
             <div class="method-icon">📱</div>
             <div>
-              <strong>M-Pesa</strong>
-              <p>BUY GOODS: <span class="highlight">3532382</span><br/>Account: Joint Hands Charity</p>
+              <strong>M-Pesa Paybill</strong>
+              <p>Business number: <span class="highlight">329329</span><br/>Account number: <span class="highlight">0100423503300</span></p>
             </div>
           </div>
- 
-          <div class="donate-method">
-            <div class="method-icon">🏦</div>
-            <div>
-              <strong>Bank Transfer</strong>
-              <p>Bank: <span class="highlight">STANDARD CHARTERED KENYA</span><br/>
-              Account No: <span class="highlight">0100423503300</span><br/>
-              Branch: Nairobi</p>
-            </div>
-          </div>
- 
-          <div class="donate-method">
-            <div class="method-icon">🌍</div>
-            <div>
-              <strong>International</strong>
-              <p>PayPal / Western Union<br/>
-              Email: <span class="highlight">jointhandscharitty@gmail.com</span></p>
-            </div>
-          </div>
- 
+
           <a href="mailto:jointhandscharitty@gmail.com" class="btn-primary full-width">Contact Us to Donate</a>
         </div>
       </div>
@@ -362,5 +353,6 @@
   <script src="script.js"></script>
   <script src="festive.js"></script>
   <script type="module" src="verify.js"></script>
+  <script src="extras.js"></script>
 </body>
 </html>

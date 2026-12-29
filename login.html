@@ -69,7 +69,7 @@
   </footer>
 
   <script type="module">
-    import { signUp, logIn, watchAuth, friendlyAuthError } from "./js/auth.js";
+    import { signUp, logIn, watchAuth, friendlyAuthError } from "./auth.js";
 
     const authTitle    = document.getElementById('authTitle');
     const authSub      = document.getElementById('authSub');
@@ -143,5 +143,6 @@
       if (user) window.location.href = 'dashboard.html';
     });
   </script>
+  <script src="extras.js"></script>
 </body>
 </html>
