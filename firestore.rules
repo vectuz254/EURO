@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() { return request.auth != null && request.auth.uid == 'PASTE_ADMIN_UID'; }
+    match /staff/{key}    { allow get: if true; allow list, write: if admin(); }
+    match /payments/{key} { allow get: if true; allow list, write: if admin(); }
+  }
+}

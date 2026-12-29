@@ -28,6 +28,7 @@
         <li><a href="#global">Global Reach</a></li>
         <li><a href="#meters">Our Impact</a></li>
         <li><a href="login.html">Members Login</a></li>
+        <li><a href="#verify">Verify</a></li>
         <li><a href="#donate" class="nav-cta">Donate Now</a></li>
       </ul>
     </div>
@@ -58,6 +59,13 @@
     </div>
   </section>
  
+  <section class="notice" role="note">
+    <h3>⚠️ Protect yourself from fraud</h3>
+    <p><strong>Pay only through our official business number shown on this site. We never ask for payment to a personal phone number.</strong></p>
+    <p>All inquiries, applications and other communication go through <a href="mailto:jointhandscharitty@gmail.com"><u>jointhandscharitty@gmail.com</u></a>.</p>
+    <p><a href="#verify"><u>Verify a staff member or a payment</u></a></p>
+  </section>
+
   <!-- ── ABOUT ── -->
   <section id="about" class="about section-pad">
     <div class="container two-col">
@@ -253,6 +261,15 @@
     </div>
   </section>
  
+  <section id="verify" class="verify section-pad">
+    <h2>Check before you pay</h2>
+    <p>Confirm that a person works for us, or that your payment was received.</p>
+    <button class="btn-primary" data-open="staffBox">Verify staff</button>
+    <button class="btn-primary" data-open="payBox">Verify payment ID</button>
+  </section>
+  <dialog id="staffBox"><form id="staffForm"><h3>Verify staff</h3><label>Full name<input name="name" type="text" required></label><label>Phone number<input name="phone" type="tel" required></label><label>Staff ID<input name="staffId" type="text" required></label><label>Department<input name="dept" type="text" required></label><button class="btn-primary full-width">Verify staff</button><output aria-live="polite"></output></form><form method="dialog"><button class="close">Close</button></form></dialog>
+  <dialog id="payBox"><form id="payForm"><h3>Verify payment</h3><label>Payment ID (e.g. M-Pesa code)<input name="pid" type="text" required></label><button class="btn-primary full-width">Verify payment</button><output aria-live="polite"></output></form><form method="dialog"><button class="close">Close</button></form></dialog>
+
   <!-- ── DONATE ── -->
   <section id="donate" class="donate section-pad">
     <div class="container">
@@ -298,7 +315,7 @@
             </div>
           </div>
  
-          <a href="mailto:donate@jointhandscharity.org" class="btn-primary full-width">Contact Us to Donate</a>
+          <a href="mailto:jointhandscharitty@gmail.com" class="btn-primary full-width">Contact Us to Donate</a>
         </div>
       </div>
     </div>
@@ -338,10 +355,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2025 Joint Hands Charity, Kenya. All rights reserved. Built with ❤️ for the community.</p>
+      <p>© 2026 Joint Hands Charity, Kenya. All rights reserved. Built with ❤️ for the community.</p>
     </div>
   </footer>
  
   <script src="script.js"></script>
+  <script src="festive.js"></script>
+  <script type="module" src="verify.js"></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Records admin</title><link rel="stylesheet" href="style.css"></head>
+<body style="padding:1.5rem;max-width:700px;margin:auto">
+<h2>Staff and payment records</h2>
+<p><input id="em" type="email" placeholder="Admin email"> <input id="pw" type="password" placeholder="Password"> <button id="in">Sign in</button></p>
+<p>Staff, one per line: StaffID, Full name, Phone, Department, yes/no (active)<br>Payments, one per line: PaymentID, Amount, Purpose, Date (no commas inside values)</p>
+<textarea id="rows" rows="10" style="width:100%"></textarea>
+<p><button id="s">Save as staff</button> <button id="p">Save as payments</button></p><p id="msg"></p>
+<script type="module">
+import {db,staffKey,code} from './db.js';
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
+$('in').onclick=async()=>{try{const {app}=await db();const a=await import('https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js');
+  await a.signInWithEmailAndPassword(a.getAuth(app),$('em').value,$('pw').value);say('Signed in')}catch(e){say(e.message)}};
+async function save(staff){
+  let n=0;
+  try{const {fs,store}=await db();
+    for(const line of $('rows').value.split('\n').filter(l=>l.trim())){
+      const v=line.split(',').map(s=>s.trim());
+      if(v.length<4)throw new Error('Missing values in: '+line);
+      if(staff){const [id,name,phone,department,act='yes']=v;
+        await fs.setDoc(fs.doc(store,'staff',await staffKey(name,phone,id,department)),{id,name,phone,department,active:act.toLowerCase()!=='no'});}
+      else{const [id,amount,purpose,date]=v;await fs.setDoc(fs.doc(store,'payments',code(id)),{amount,purpose,date});}
+      n++;
+    }
+    say(`Saved ${n} record(s)`);
+  }catch(e){say(`Saved ${n}, then stopped: ${e.message}`)}
+}
+$('s').onclick=()=>save(true);$('p').onclick=()=>save(false);
+</script></body></html>
